@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Профіль</title>
+
+
+    <style>
+        body {
+            background: #090909;
+            color: white;
+            font-family: Poppins, sans-serif;
+            padding: 40px;
+        }
+        
+        .profile {
+            max-width: 500px;
+            margin: auto;
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .avatar {
+            font-size: 70px;
+        }
+        
+        h1 {
+            color: #d4af37;
+        }
+        
+        .info {
+            margin-top: 30px;
+            background: #111;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 30px;
+            background: #d4af37;
+            color: black;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="profile">
+
+
+        <div class="avatar">
+            👤
+        </div>
+
+
+        <h1>
+            Мій профіль
+        </h1>
+
+
+
+        <div class="info">
+
+            <h3>
+                Користувач:
+            </h3>
+
+            <p>
+                {{ user.user }}
+            </p>
+
+
+        </div>
+
+        <div class="orders">
+
+
+            <h2>
+                📦 Мої замовлення
+            </h2>
+
+
+            {% if orders %} {% for order in orders %}
+
+
+            <div class="order">
+
+
+                <h3>
+                    Замовлення #{{ order.id }}
+                </h3>
+
+
+                <p>
+                    {{ order.products }}
+                </p>
+
+
+                <p>
+                    💰 {{ order.total }} грн
+                </p>
+
+
+                <p>
+                    Статус: {{ order.status }}
+                </p>
+
+
+            </div>
+
+
+            {% endfor %} {% else %}
+
+            <p>
+                Замовлень ще немає 😢
+            </p>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <a href="/catalog">
+⬅ Назад в магазин
+</a>
+
+
+    </div>
+
+
+</body>
+
+</html>

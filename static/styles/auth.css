@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #090909;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+/* фон */
+
+.bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: #d4af37;
+    filter: blur(180px);
+    opacity: 0.25;
+    animation: move 8s infinite alternate;
+}
+
+@keyframes move {
+    from {
+        transform: translate(-200px, -100px);
+    }
+    to {
+        transform: translate(200px, 100px);
+    }
+}
+
+
+/* головний блок */
+
+.auth-container {
+    position: relative;
+    width: 420px;
+    animation: show .8s ease;
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-box {
+    background: rgba(20, 20, 20, .85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 175, 55, .3);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 0 40px rgba(212, 175, 55, .15);
+}
+
+
+/* вкладки */
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #151515;
+    color: white;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.tabs button:hover {
+    color: #d4af37;
+}
+
+.tabs .active {
+    background: #d4af37;
+    color: black;
+}
+
+
+/* форми */
+
+form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+input {
+    width: 100%;
+    padding: 15px 18px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    outline: none;
+    background: #111;
+    color: white;
+    font-size: 15px;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, .3);
+}
+
+
+/* кнопка */
+
+form button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    background: #d4af37;
+    color: black;
+    transition: .3s;
+}
+
+form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, .35);
+}
+
+
+/* світла тема */
+
+body.light {
+    background: #f5f5f5;
+    color: #111;
+}
+
+body.light .auth-box {
+    background: white;
+}
+
+body.light input {
+    background: #eee;
+    color: #111;
+}
+
+body.light .tabs button {
+    background: #eee;
+    color: #111;
+}

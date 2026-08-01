@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/catalog.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            OKLOR
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="search" placeholder="🔍 Пошук товарів...">
+        </div>
+
+        <div class="navbar-right">
+
+            <select id="sort">
+                <option value="">Популярні</option>
+                <option value="low">💸 Дешеві</option>
+                <option value="high">💎 Дорогі</option>
+            </select>
+
+            <button id="theme-toggle" class="theme-btn">
+                🌙
+            </button>
+
+            <a href="/profile" class="profile-btn">
+
+                <span class="profile-icon">
+                    👤
+                </span>
+
+                <span>
+                    Профіль
+                </span>
+
+            </a>
+
+            <a href="/cart" class="cart-btn">
+                🛒 Кошик
+                <span class="cart-count">
+                    {{ cart_count }}
+                </span>
+            </a>
+
+        </div>
+
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+
+    <div id="cart-toast" class="active">
+
+        🛒
+
+        <span>
+            {{ message }}
+        </span>
+
+    </div>
+
+    {% endfor %} {% endif %} {% endwith %}
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <span class="hero-tag">
+                🔥 PREMIUM STORE
+            </span>
+
+            <h1>
+
+                Обери
+
+                <span>найкраще</span>
+
+            </h1>
+
+            <p>
+
+                Найкращі комплектуючі, ноутбуки, периферія та аксесуари для геймерів та професіоналів.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#products" class="gold-btn">
+
+                    Перейти до товарів
+
+                </a>
+
+                <a href="/cart" class="border-btn">
+
+                    🛒 Кошик
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-decoration">
+
+            <div class="circle one"></div>
+
+            <div class="circle two"></div>
+
+            <div class="line"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <div class="products" id="products">
+
+        {% for p in products %}
+
+        <div class="card" data-category="{{ p.category }}">
+
+            <img src="{{ p.image }}" class="product-img" alt="{{ p.name }}">
+
+            <h3>{{ p.name }}</h3>
+
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+
+            <div class="price">{{ p.price }} грн</div>
+
+            <form method="POST" action="/add-to-cart">
+                <input type="hidden" name="name" value="{{ p.name }}">
+                <input type="hidden" name="price" value="{{ p.price }}">
+                <input type="hidden" name="image" value="{{ p.image }}">
+                <input type="hidden" name="category" value="{{ p.category }}">
+
+                <button type="submit" onclick="showToast('{{ p.name }}')">
+                🛒 Додати
+            </button>
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <script>
+        setTimeout(() => {
+            const flash = document.getElementById("flash-container");
+            if (flash) {
+                flash.style.opacity = "0";
+                setTimeout(() => {
+                    flash.remove();
+                }, 500);
+            }
+        }, 3000);
+    </script>
+    <script>
+        const search = document.getElementById("search");
+        search.addEventListener("input", () => {
+            const value = search.value.toLowerCase();
+            document.querySelectorAll(".card").forEach(card => {
+                const title = card.querySelector("h3").textContent.toLowerCase();
+                if (title.includes(value)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+    <script>
+        const sort = document.getElementById("sort");
+
+        sort.addEventListener("change", () => {
+
+            const products = document.querySelector(".products");
+            const cards = Array.from(document.querySelectorAll(".card"));
+
+            cards.sort((a, b) => {
+
+                const priceA = parseInt(
+                    a.querySelector(".price").textContent
+                );
+
+                const priceB = parseInt(
+                    b.querySelector(".price").textContent
+                );
+
+
+                if (sort.value === "low") {
+                    return priceA - priceB;
+                }
+
+                if (sort.value === "high") {
+                    return priceB - priceA;
+                }
+
+                return 0;
+
+            });
+
+
+            cards.forEach(card => {
+                products.appendChild(card);
+            });
+
+        });
+    </script>
+    <div id="admin-modal" class="admin-modal">
+        <div class="admin-box">
+            <h2>🔒 Вхід в адмін-панель</h2>
+            <form method="POST" action="/admin-login"> <input type="password" name="code" placeholder="Введіть код" required> <button type="submit"> Увійти </button> </form>
+        </div>
+    </div>
+    <script>
+        const modal = document.getElementById("admin-modal");
+        document.addEventListener("keydown", function(e) {
+            if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") {
+                modal.style.display = "flex";
+            }
+        });
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) {
+                modal.style.display = "none";
+            }
+        });
+    </script>
+
+    <script>
+        const themeBtn = document.getElementById("theme-toggle");
+
+
+        themeBtn.addEventListener("click", () => {
+
+            document.body.classList.toggle("light");
+
+
+            if (document.body.classList.contains("light")) {
+                themeBtn.textContent = "☀️";
+                localStorage.setItem("theme", "light");
+            } else {
+                themeBtn.textContent = "🌙";
+                localStorage.setItem("theme", "dark");
+            }
+
+        });
+
+
+        // зберігаємо тему після перезавантаження
+
+        if (localStorage.getItem("theme") === "light") {
+
+            document.body.classList.add("light");
+            themeBtn.textContent = "☀️";
+
+        }
+    </script>
+
+
+    <footer class="footer">
+
+
+        <div class="footer-container">
+
+
+            <div class="footer-block">
+
+                <h2 class="footer-logo">
+                    OKLOR
+                </h2>
+
+                <p>
+                    Преміальний магазин техніки, комплектуючих та аксесуарів.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-block">
+
+                <h3>
+                    Інформація
+                </h3>
+
+                <a href="#">
+                    🚚 Доставка
+                </a>
+
+                <a href="#">
+                    🔒 Гарантія
+                </a>
+
+                <a href="#">
+                    📦 Замовлення
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-block">
+
+                <h3>
+                    Контакти
+                </h3>
+
+                <a href="https://t.me/@serhiy_du" target="_blank">
+                    📱 Telegram
+                </a>
+
+                <a href="#">
+                    💬 Viber
+                </a>
+
+                <a href="#">
+                    📞 +380 XX XXX XX XX
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-block">
+
+                <h3>
+                    Ми в мережі
+                </h3>
+
+                <div class="socials">
+
+                    <div>
+                        🌐
+                    </div>
+
+                    <div>
+                        📸
+                    </div>
+
+                    <div>
+                        ▶️
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            © 2026 OKLOR. Всі права захищені.
+
+        </div>
+
+
+    </footer>
+
+    <div id="cart-toast">
+
+        🛒
+
+        <span id="toast-text">
+
+        </span>
+
+    </div>
+
+
+    <script>
+        function showToast(text) {
+
+            let toast =
+                document.getElementById("cart-toast");
+
+
+            document.getElementById("toast-text")
+                .innerHTML = text;
+
+
+            toast.classList.add("active");
+
+
+            setTimeout(() => {
+
+                toast.classList.remove("active");
+
+            }, 3000);
+
+        }
+    </script>
+
+    <script>
+        function filterCategory(category, button) {
+
+            document.querySelectorAll(".category-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            document.querySelectorAll(".card").forEach(card => {
+
+                if (category === "all") {
+                    card.style.display = "block";
+                    return;
+                }
+
+                const cardCategory = card.dataset.category.trim().toLowerCase();
+                const selectedCategory = category.trim().toLowerCase();
+
+                if (cardCategory.includes(selectedCategory) || selectedCategory === "all") {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        }
+    </script>
+
+
+</body>
+
+</html>
