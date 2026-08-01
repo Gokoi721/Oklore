@@ -420,4 +420,4 @@ def add_product():
 
 
 
-app.run(debug=True, use_reloader=False)
+app.run(debug=True, host="0.0.0.0", use_reloader=False, port=int(os.environ.get("PORT", 5000)))
